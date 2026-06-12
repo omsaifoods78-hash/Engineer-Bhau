@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Engineer Bhau MHT CET Counselling</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* HEADER */
+
+header{
+background:linear-gradient(90deg,#001a4d,#002c7a);
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo h2{
+font-size:28px;
+}
+
+.logo span{
+color:#ff8c00;
+}
+
+.menu{
+font-size:28px;
+}
+
+/* HERO */
+
+.hero{
+background:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43d?w=1200");
+background-size:cover;
+background-position:center;
+min-height:500px;
+display:flex;
+align-items:center;
+padding:20px;
+}
+
+.hero-box{
+background:rgba(255,255,255,.88);
+padding:25px;
+border-radius:20px;
+max-width:500px;
+}
+
+.hero h1{
+font-size:45px;
+color:#001a4d;
+}
+
+.orange{
+color:#ff8c00;
+}
+
+.hero p{
+margin-top:10px;
+font-size:20px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 25px;
+margin-top:15px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.btn1{
+background:#ff8c00;
+color:white;
+}
+
+.btn2{
+background:#001a4d;
+color:white;
+}
+
+/* SECTION */
+
+section{
+padding:25px;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:20px;
+color:#001a4d;
+}
+
+/* PREDICTOR */
+
+.predictor{
+background:white;
+border-radius:20px;
+padding:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+input,select{
+width:100%;
+padding:15px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#ff8c00;
+color:white;
+border:none;
+border-radius:10px;
+margin-top:15px;
+font-size:16px;
+cursor:pointer;
+}
+
+.result{
+margin-top:15px;
+font-weight:bold;
+font-size:18px;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card i{
+font-size:35px;
+margin-bottom:10px;
+color:#ff8c00;
+}
+
+/* UPDATE */
+
+.update{
+margin:20px;
+background:linear-gradient(90deg,#001a4d,#002c7a);
+padding:20px;
+border-radius:20px;
+color:white;
+text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+background:linear-gradient(90deg,#001a4d,#002c7a);
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.social i{
+font-size:35px;
+margin:10px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:35px;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<h2>Engineer <span>Bhau</span></h2>
+<p>MHT CET Counselling</p>
+</div>
+
+<div class="menu">
+<i class="fas fa-bars"></i>
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-box">
+
+<h1>
+Engineer <span class="orange">Bhau</span><br>
+MHT CET Counselling
+</h1>
+
+<p>
+From <span class="orange">Percentile</span>
+to Admission
+</p>
+
+<a href="#" class="btn btn1">
+Get Counselling
+</a>
+
+<a href="https://wa.me/919999999999"
+class="btn btn2">
+WhatsApp Now
+</a>
+
+</div>
+
+</section>
+
+<!-- PERCENTILE PREDICTOR -->
+
+<section>
+
+<h2 class="section-title">
+Percentile Predictor
+</h2>
+
+<div class="predictor">
+
+<input
+type="number"
+id="marks"
+placeholder="Enter CET Marks">
+
+<button onclick="predictPercentile()">
+Predict Percentile
+</button>
+
+<div id="percentileResult"
+class="result">
+</div>
+
+</div>
+
+</section>
+
+<!-- COLLEGE PREDICTOR -->
+
+<section>
+
+<h2 class="section-title">
+College Predictor
+</h2>
+
+<div class="predictor">
+
+<input
+type="number"
+id="percentile"
+placeholder="Enter Percentile">
+
+<select id="category">
+
+<option>OPEN</option>
+<option>OBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>EWS</option>
+
+</select>
+
+<button onclick="predictCollege()">
+Predict Colleges
+</button>
+
+<div id="collegeResult"
+class="result">
+</div>
+
+</div>
+
+</section>
+
+<!-- DOCUMENTS -->
+
+<section>
+
+<h2 class="section-title">
+Documents Required
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<i class="fas fa-file"></i>
+<h3>10th Marksheet</h3>
+</div>
+
+<div class="card">
+<i class="fas fa-file"></i>
+<h3>12th Marksheet</h3>
+</div>
+
+<div class="card">
+<i class="fas fa-file"></i>
+<h3>Domicile Certificate</h3>
+</div>
+
+<div class="card">
+<i class="fas fa-file"></i>
+<h3>Caste Certificate</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- UPDATES -->
+
+<div class="update">
+
+<h2>Latest Updates</h2>
+
+<p>
+MHT CET Result Expected:
+15 - 18 June
+</p>
+
+<p>
+CAP Round Starting:
+21 June
+</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Connect With Us</h2>
+
+<div class="social">
+
+<i class="fab fa-instagram"></i>
+<i class="fab fa-youtube"></i>
+<i class="fab fa-telegram"></i>
+<i class="fab fa-whatsapp"></i>
+
+</div>
+
+<p>
+© 2026 Engineer Bhau MHT CET Counselling
+</p>
+
+</footer>
+
+<script>
+
+function predictPercentile(){
+
+let marks =
+document.getElementById("marks").value;
+
+if(marks==""){
+alert("Enter Marks");
+return;
+}
+
+let percentile =
+(marks/200)*100;
+
+if(percentile>100){
+percentile=100;
+}
+
+document.getElementById(
+"percentileResult"
+).innerHTML=
+
+"Expected Percentile: "
++ percentile.toFixed(2) + "%";
+
+}
+
+function predictCollege(){
+
+let p =
+parseFloat(
+document.getElementById(
+"percentile"
+).value
+);
+
+let result="";
+
+if(p>=99){
+
+result=
+"COEP Pune<br>VJTI Mumbai<br>PICT Pune";
+
+}
+
+else if(p>=95){
+
+result=
+"Walchand Sangli<br>PCCOE Pune<br>VIT Pune";
+
+}
+
+else if(p>=90){
+
+result=
+"RCOEM Nagpur<br>AISSMS Pune<br>DY Patil";
+
+}
+
+else if(p>=80){
+
+result=
+"Zeal Pune<br>JSPM Pune<br>MMCOE Pune";
+
+}
+
+else{
+
+result=
+"Many Private Engineering Colleges Available";
+
+}
+
+document.getElementById(
+"collegeResult"
+).innerHTML=result;
+
+}
+
+</script>
+
+</body>
+</html>
